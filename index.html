@@ -7,13 +7,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f7f4; color: #1a1a1a; min-height: 100vh; }
 
-    /* NAV */
     .nav { background: #1a1a2e; color: white; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; color: white; text-decoration: none; cursor: pointer; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; color: white; cursor: pointer; }
     .nav-logo-icon { width: 34px; height: 34px; background: linear-gradient(135deg, #7c5cfc, #4f8ef7); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
     .nav-links { display: flex; align-items: center; gap: 1rem; }
     .nav-btn { padding: 8px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
@@ -22,7 +22,6 @@
     .nav-btn-primary { background: linear-gradient(135deg, #7c5cfc, #4f8ef7); color: white; }
     .nav-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
 
-    /* HERO */
     .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: white; padding: 4rem 2rem; text-align: center; }
     .hero h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
     .hero h1 span { background: linear-gradient(90deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -30,19 +29,15 @@
     .hero-search { display: flex; max-width: 520px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
     .hero-search input { flex: 1; padding: 14px 18px; border: none; outline: none; font-size: 1rem; color: #1a1a1a; }
     .hero-search button { padding: 14px 24px; background: linear-gradient(135deg, #7c5cfc, #4f8ef7); color: white; border: none; cursor: pointer; font-weight: 700; font-size: 0.95rem; }
-    .hero-search button:hover { opacity: 0.9; }
 
-    /* STATS BAR */
     .stats-bar { background: white; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 2rem; display: flex; gap: 2rem; justify-content: center; }
     .stat { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #6b7280; }
     .stat strong { color: #1a1a1a; }
 
-    /* LAYOUT */
     .main { display: flex; max-width: 1280px; margin: 0 auto; padding: 2rem; gap: 2rem; }
     .sidebar { width: 220px; flex-shrink: 0; }
     .content { flex: 1; min-width: 0; }
 
-    /* SIDEBAR */
     .sidebar-card { background: white; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
     .sidebar-title { font-size: 0.75rem; font-weight: 700; color: #9ca3af; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.75rem; }
     .cat-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 7px 10px; border-radius: 8px; border: none; background: transparent; text-align: left; cursor: pointer; font-size: 0.9rem; color: #374151; transition: all 0.12s; margin-bottom: 2px; }
@@ -51,17 +46,14 @@
     .cat-count { background: #f3f4f6; color: #6b7280; font-size: 0.75rem; padding: 2px 7px; border-radius: 20px; }
     .cat-btn.active .cat-count { background: #ddd6fe; color: #7c5cfc; }
 
-    /* GRID */
     .grid-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
     .grid-header h2 { font-size: 1.1rem; font-weight: 700; color: #111827; }
-    .grid-header span { font-size: 0.85rem; color: #6b7280; }
     .sort-select { padding: 6px 10px; border: 1px solid #e5e7eb; border-radius: 8px; background: white; font-size: 0.85rem; color: #374151; cursor: pointer; outline: none; }
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
 
-    /* SKILL CARD */
     .skill-card { background: white; border-radius: 14px; overflow: hidden; border: 1px solid #e5e7eb; cursor: pointer; transition: all 0.18s; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
     .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); border-color: #c4b5fd; }
-    .card-banner { height: 90px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; position: relative; }
+    .card-banner { height: 90px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
     .card-body { padding: 1rem; }
     .card-category { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #7c5cfc; margin-bottom: 4px; }
     .card-title { font-size: 0.95rem; font-weight: 700; color: #111827; margin-bottom: 6px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -69,17 +61,17 @@
     .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #f3f4f6; }
     .card-author { font-size: 0.78rem; color: #9ca3af; }
     .card-author strong { color: #374151; }
-    .card-meta { display: flex; align-items: center; gap: 8px; }
     .badge-free { background: #d1fae5; color: #065f46; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
-    .badge-paid { background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
-    .dl-count { font-size: 0.75rem; color: #9ca3af; display: flex; align-items: center; gap: 3px; }
+    .dl-count { font-size: 0.75rem; color: #9ca3af; }
 
-    /* EMPTY STATE */
     .empty { text-align: center; padding: 4rem 2rem; color: #9ca3af; }
     .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
     .empty h3 { color: #374151; font-size: 1.1rem; margin-bottom: 0.5rem; }
 
-    /* UPLOAD PAGE */
+    .loading { text-align: center; padding: 4rem; color: #9ca3af; }
+    .spinner { display: inline-block; width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: #7c5cfc; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 1rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .page-container { max-width: 700px; margin: 0 auto; padding: 2rem; }
     .page-header { margin-bottom: 2rem; }
     .page-header h1 { font-size: 1.8rem; font-weight: 800; color: #111827; margin-bottom: 0.4rem; }
@@ -106,10 +98,11 @@
     .tag-chip button { background: none; border: none; cursor: pointer; color: #7c5cfc; padding: 0; line-height: 1; font-size: 1rem; }
     .tag-input-field { border: none; outline: none; font-size: 0.88rem; min-width: 80px; flex: 1; font-family: inherit; color: #1a1a1a; background: transparent; }
     .submit-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #7c5cfc, #4f8ef7); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.15s; margin-top: 0.5rem; }
-    .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .submit-btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .progress-bar { width: 100%; height: 6px; background: #e5e7eb; border-radius: 3px; margin-top: 1rem; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #7c5cfc, #4f8ef7); border-radius: 3px; transition: width 0.3s; }
 
-    /* DETAIL PAGE */
     .detail-container { max-width: 860px; margin: 0 auto; padding: 2rem; }
     .detail-back { display: inline-flex; align-items: center; gap: 6px; color: #7c5cfc; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 1.5rem; border: none; background: none; padding: 0; }
     .detail-back:hover { text-decoration: underline; }
@@ -119,25 +112,22 @@
     .detail-category { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7c5cfc; margin-bottom: 6px; }
     .detail-title { font-size: 1.6rem; font-weight: 800; color: #111827; margin-bottom: 0.75rem; line-height: 1.25; }
     .detail-author { font-size: 0.88rem; color: #6b7280; margin-bottom: 1.5rem; }
-    .detail-author strong { color: #374151; }
     .detail-desc { font-size: 0.95rem; color: #374151; line-height: 1.7; margin-bottom: 1.5rem; }
     .detail-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .detail-tag { background: #f3f4f6; color: #374151; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+    .detail-tag { background: #f3f4f6; color: #374151; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; }
     .detail-sidebar-card { background: white; border-radius: 16px; padding: 1.5rem; border: 1px solid #e5e7eb; position: sticky; top: 80px; }
-    .price-display { font-size: 1.8rem; font-weight: 800; color: #111827; margin-bottom: 4px; }
-    .price-display.free { color: #059669; }
+    .price-display { font-size: 1.8rem; font-weight: 800; color: #059669; margin-bottom: 4px; }
     .dl-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #7c5cfc, #4f8ef7); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.15s; margin-bottom: 0.75rem; }
     .dl-btn:hover { opacity: 0.92; transform: translateY(-1px); }
     .detail-stats { display: flex; flex-direction: column; gap: 10px; padding-top: 1rem; border-top: 1px solid #f3f4f6; }
     .detail-stat { display: flex; justify-content: space-between; font-size: 0.85rem; }
     .detail-stat span:first-child { color: #9ca3af; }
     .detail-stat span:last-child { color: #374151; font-weight: 600; }
-    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #111827; color: white; padding: 14px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; gap: 10px; animation: slideIn 0.2s ease; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .info-row { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #6b7280; margin-bottom: 6px; }
-    .how-it-works { background: linear-gradient(135deg, #ede9fe, #dbeafe); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
-    .how-it-works h4 { font-size: 0.82rem; font-weight: 700; color: #4c1d95; margin-bottom: 8px; letter-spacing: 0.3px; }
     .how-step { font-size: 0.8rem; color: #5b21b6; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px; line-height: 1.4; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #111827; color: white; padding: 14px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 1000; animation: slideIn 0.2s ease; }
+    .toast-error { background: #dc2626; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (max-width: 768px) {
       .main { flex-direction: column; padding: 1rem; }
@@ -152,176 +142,61 @@
 <div id="root"></div>
 
 <script type="text/babel">
-const { useState, useEffect, useRef, useCallback } = React;
+const { useState, useEffect, useRef } = React;
 
-/* ── SAMPLE DATA ── */
+/* ── SUPABASE ── */
+const SUPABASE_URL = "https://hzmpudsxbtkclcufrsjq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_A6-90aV0gSslaYZkije-vQ_206dkoVm";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const SAMPLE_SKILLS = [
-  {
-    id: "sample-1",
-    title: "Appellate Brief Drafter",
-    description: "Drafts a complete appellate brief from uploaded record documents. Identifies issues, standard of review, and arguments. Produces polished, court-ready output with proper citations.",
-    category: "Litigation",
-    author: "Carolyn Elefant",
-    authorEmail: "carolyn@carolynelefant.com",
-    tags: ["appellate", "brief", "litigation", "federal"],
-    price: "free",
-    uploadedAt: "2026-05-15T10:00:00Z",
-    downloads: 142,
-    fileName: "appellate-brief-drafter.skill",
-    fileData: null,
-    emoji: "⚖️",
-    bannerColor: "#dbeafe",
-  },
-  {
-    id: "sample-2",
-    title: "Contract Redliner",
-    description: "Reviews any commercial contract and produces redlines with explanations. Flags non-standard terms, missing provisions, indemnification issues, and suggests alternative language.",
-    category: "Transactional",
-    author: "Mark Chen",
-    authorEmail: "mark@biglaw.com",
-    tags: ["contracts", "redlining", "M&A", "NDA"],
-    price: "free",
-    uploadedAt: "2026-05-20T14:30:00Z",
-    downloads: 89,
-    fileName: "contract-redliner.skill",
-    fileData: null,
-    emoji: "📝",
-    bannerColor: "#dcfce7",
-  },
-  {
-    id: "sample-3",
-    title: "Deposition Inconsistency Finder",
-    description: "Analyzes one or more deposition transcripts and identifies internal contradictions, conflicts between witnesses, and impeachment opportunities. Works across complex multi-witness cases.",
-    category: "Litigation",
-    author: "Sarah Torres",
-    authorEmail: "storres@lawfirm.com",
-    tags: ["deposition", "discovery", "impeachment"],
-    price: "free",
-    uploadedAt: "2026-06-01T09:15:00Z",
-    downloads: 204,
-    fileName: "depo-inconsistency.skill",
-    fileData: null,
-    emoji: "🔍",
-    bannerColor: "#fef3c7",
-  },
-  {
-    id: "sample-4",
-    title: "USPTO Trademark Clearance Assistant",
-    description: "Runs a first-pass knockout search on the USPTO database, evaluates likelihood-of-confusion factors, and produces a flag list with similar marks. Not a legal opinion — flags for attorney review.",
-    category: "IP",
-    author: "IP ProTools",
-    authorEmail: "tools@ipprotools.com",
-    tags: ["trademark", "USPTO", "clearance", "IP"],
-    price: "free",
-    uploadedAt: "2026-06-10T11:00:00Z",
-    downloads: 57,
-    fileName: "tm-clearance.skill",
-    fileData: null,
-    emoji: "™️",
-    bannerColor: "#f3e8ff",
-  },
-  {
-    id: "sample-5",
-    title: "Employment Termination Risk Reviewer",
-    description: "Analyzes a proposed termination scenario for legal risk: protected class exposure, retaliation flags, wage/hour issues, and severance considerations. State-law aware.",
-    category: "Employment",
-    author: "HR Legal Desk",
-    authorEmail: "desk@hrlegal.io",
-    tags: ["employment", "termination", "HR", "risk"],
-    price: "free",
-    uploadedAt: "2026-06-18T16:00:00Z",
-    downloads: 31,
-    fileName: "termination-risk.skill",
-    fileData: null,
-    emoji: "👔",
-    bannerColor: "#fee2e2",
-  },
-  {
-    id: "sample-6",
-    title: "DMCA Takedown Generator",
-    description: "Drafts a §512(c)(3)-compliant DMCA takedown notice with the fair-use and perjury gates built in. Also handles counter-notices and triage of incoming takedowns.",
-    category: "IP",
-    author: "Carolyn Elefant",
-    authorEmail: "carolyn@carolynelefant.com",
-    tags: ["DMCA", "copyright", "takedown", "IP"],
-    price: "free",
-    uploadedAt: "2026-06-20T13:45:00Z",
-    downloads: 18,
-    fileName: "dmca-takedown.skill",
-    fileData: null,
-    emoji: "🛡️",
-    bannerColor: "#e0f2fe",
-  },
+  { id:"s1", title:"Appellate Brief Drafter", description:"Drafts a complete appellate brief from uploaded record documents. Identifies issues, standard of review, and arguments with proper citations.", category:"Litigation", author:"Carolyn Elefant", author_email:"carolyn@carolynelefant.com", tags:["appellate","brief","litigation"], price:"free", downloads:142, file_name:"appellate-brief.skill", file_url:null, emoji:"⚖️", banner_color:"#dbeafe", created_at:"2026-05-15T10:00:00Z", is_sample:true },
+  { id:"s2", title:"Contract Redliner", description:"Reviews commercial contracts and produces redlines with explanations. Flags non-standard terms, missing provisions, and indemnification issues.", category:"Transactional", author:"Mark Chen", author_email:"mark@biglaw.com", tags:["contracts","redlining","NDA"], price:"free", downloads:89, file_name:"contract-redliner.skill", file_url:null, emoji:"📝", banner_color:"#dcfce7", created_at:"2026-05-20T14:30:00Z", is_sample:true },
+  { id:"s3", title:"Deposition Inconsistency Finder", description:"Analyzes deposition transcripts and identifies contradictions, conflicts between witnesses, and impeachment opportunities.", category:"Litigation", author:"Sarah Torres", author_email:"storres@lawfirm.com", tags:["deposition","discovery","impeachment"], price:"free", downloads:204, file_name:"depo-inconsistency.skill", file_url:null, emoji:"🔍", banner_color:"#fef3c7", created_at:"2026-06-01T09:15:00Z", is_sample:true },
+  { id:"s4", title:"Trademark Clearance Assistant", description:"Runs a first-pass knockout search, evaluates likelihood-of-confusion factors, and produces a flag list with similar marks for attorney review.", category:"IP", author:"IP ProTools", author_email:"tools@ipprotools.com", tags:["trademark","USPTO","clearance"], price:"free", downloads:57, file_name:"tm-clearance.skill", file_url:null, emoji:"™️", banner_color:"#f3e8ff", created_at:"2026-06-10T11:00:00Z", is_sample:true },
+  { id:"s5", title:"Employment Termination Risk Reviewer", description:"Analyzes termination scenarios for legal risk: protected class exposure, retaliation flags, wage/hour issues, and severance. State-law aware.", category:"Employment", author:"HR Legal Desk", author_email:"desk@hrlegal.io", tags:["employment","termination","HR"], price:"free", downloads:31, file_name:"termination-risk.skill", file_url:null, emoji:"👔", banner_color:"#fee2e2", created_at:"2026-06-18T16:00:00Z", is_sample:true },
+  { id:"s6", title:"DMCA Takedown Generator", description:"Drafts §512(c)(3)-compliant DMCA takedown notices with fair-use and perjury gates. Also handles counter-notices and triage of incoming takedowns.", category:"IP", author:"Carolyn Elefant", author_email:"carolyn@carolynelefant.com", tags:["DMCA","copyright","takedown"], price:"free", downloads:18, file_name:"dmca-takedown.skill", file_url:null, emoji:"🛡️", banner_color:"#e0f2fe", created_at:"2026-06-20T13:45:00Z", is_sample:true },
 ];
 
-const CATEGORIES = ["All", "Litigation", "Transactional", "IP", "Employment", "Research", "Regulatory", "Other"];
-
-const CATEGORY_EMOJIS = { Litigation: "⚖️", Transactional: "📋", IP: "™️", Employment: "👔", Research: "🔬", Regulatory: "📜", Other: "🗂️" };
-
+const CATEGORIES = ["All","Litigation","Transactional","IP","Employment","Research","Regulatory","Other"];
+const CATEGORY_EMOJIS = { Litigation:"⚖️", Transactional:"📋", IP:"™️", Employment:"👔", Research:"🔬", Regulatory:"📜", Other:"🗂️" };
 const BANNER_COLORS = ["#dbeafe","#dcfce7","#fef3c7","#f3e8ff","#fee2e2","#e0f2fe","#fce7f3","#d1fae5"];
 
-function randomColor() { return BANNER_COLORS[Math.floor(Math.random() * BANNER_COLORS.length)]; }
+function randomColor() { return BANNER_COLORS[Math.floor(Math.random()*BANNER_COLORS.length)]; }
+function formatDate(iso) { return new Date(iso).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); }
 
-function formatDate(iso) {
-  const d = new Date(iso);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+function Toast({ message, type, onDone }) {
+  useEffect(() => { const t = setTimeout(onDone, 3000); return () => clearTimeout(t); }, []);
+  return <div className={`toast ${type==="error"?"toast-error":""}`}>{type==="error"?"❌":"✅"} {message}</div>;
 }
 
-function loadSkills() {
-  try {
-    const stored = localStorage.getItem("lexskills_skills");
-    if (stored) return JSON.parse(stored);
-  } catch {}
-  return [];
-}
-
-function saveSkills(skills) {
-  try { localStorage.setItem("lexskills_skills", JSON.stringify(skills)); } catch {}
-}
-
-/* ── TOAST ── */
-function Toast({ message, onDone }) {
-  useEffect(() => {
-    const t = setTimeout(onDone, 2800);
-    return () => clearTimeout(t);
-  }, [onDone]);
-  return <div className="toast">✅ {message}</div>;
-}
-
-/* ── NAV ── */
-function Nav({ page, setPage }) {
+function Nav({ setPage }) {
   return (
     <nav className="nav">
-      <div className="nav-logo" onClick={() => setPage("browse")}>
-        <div className="nav-logo-icon">⚖️</div>
-        LexSkills
+      <div className="nav-logo" onClick={()=>setPage("browse")}>
+        <div className="nav-logo-icon">⚖️</div>LexSkills
       </div>
       <div className="nav-links">
-        <button className="nav-btn nav-btn-ghost" onClick={() => setPage("browse")}>Browse</button>
-        <button className="nav-btn nav-btn-primary" onClick={() => setPage("upload")}>+ Upload Skill</button>
+        <button className="nav-btn nav-btn-ghost" onClick={()=>setPage("browse")}>Browse</button>
+        <button className="nav-btn nav-btn-primary" onClick={()=>setPage("upload")}>+ Upload Skill</button>
       </div>
     </nav>
   );
 }
 
-/* ── SKILL CARD ── */
 function SkillCard({ skill, onClick }) {
   return (
-    <div className="skill-card" onClick={() => onClick(skill)}>
-      <div className="card-banner" style={{ background: skill.bannerColor || "#ede9fe" }}>
-        {skill.emoji || CATEGORY_EMOJIS[skill.category] || "🗂️"}
-      </div>
+    <div className="skill-card" onClick={()=>onClick(skill)}>
+      <div className="card-banner" style={{background:skill.banner_color||"#ede9fe"}}>{skill.emoji||"🗂️"}</div>
       <div className="card-body">
         <div className="card-category">{skill.category}</div>
         <div className="card-title">{skill.title}</div>
         <div className="card-desc">{skill.description}</div>
         <div className="card-footer">
           <div className="card-author">by <strong>{skill.author}</strong></div>
-          <div className="card-meta">
+          <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
             <span className="dl-count">⬇ {skill.downloads}</span>
-            <span className={skill.price === "free" ? "badge-free" : "badge-paid"}>
-              {skill.price === "free" ? "Free" : `$${skill.price}`}
-            </span>
+            <span className="badge-free">Free</span>
           </div>
         </div>
       </div>
@@ -329,106 +204,81 @@ function SkillCard({ skill, onClick }) {
   );
 }
 
-/* ── BROWSE PAGE ── */
-function BrowsePage({ skills, setPage, setSelectedSkill }) {
+function BrowsePage({ setPage, setSelectedSkill }) {
+  const [dbSkills, setDbSkills] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("newest");
 
-  const allSkills = [...SAMPLE_SKILLS, ...skills];
+  useEffect(() => {
+    supabase.from("skills").select("*").order("created_at",{ascending:false})
+      .then(({data,error}) => { if (!error && data) setDbSkills(data); setLoading(false); });
+  }, []);
 
-  const categoryCounts = CATEGORIES.reduce((acc, cat) => {
-    acc[cat] = cat === "All" ? allSkills.length : allSkills.filter(s => s.category === cat).length;
-    return acc;
-  }, {});
-
+  const allSkills = [...SAMPLE_SKILLS, ...dbSkills];
+  const categoryCounts = CATEGORIES.reduce((acc,cat) => { acc[cat]=cat==="All"?allSkills.length:allSkills.filter(s=>s.category===cat).length; return acc; },{});
   const filtered = allSkills
     .filter(s => {
       const q = search.toLowerCase();
-      const matchSearch = !q || s.title.toLowerCase().includes(q) || s.description.toLowerCase().includes(q) || (s.tags || []).some(t => t.toLowerCase().includes(q));
-      const matchCat = category === "All" || s.category === category;
-      return matchSearch && matchCat;
+      return (!q || s.title.toLowerCase().includes(q) || (s.description||"").toLowerCase().includes(q) || (s.tags||[]).some(t=>t.toLowerCase().includes(q)))
+          && (category==="All" || s.category===category);
     })
-    .sort((a, b) => {
-      if (sort === "newest") return new Date(b.uploadedAt) - new Date(a.uploadedAt);
-      if (sort === "popular") return b.downloads - a.downloads;
-      if (sort === "az") return a.title.localeCompare(b.title);
-      return 0;
-    });
-
-  function handleCardClick(skill) {
-    setSelectedSkill(skill);
-    setPage("detail");
-  }
+    .sort((a,b) => sort==="newest"?new Date(b.created_at)-new Date(a.created_at):sort==="popular"?b.downloads-a.downloads:a.title.localeCompare(b.title));
 
   return (
     <>
       <div className="hero">
-        <h1>The AI Skills Marketplace<br />for <span>Lawyers</span></h1>
+        <h1>The AI Skills Marketplace<br/>for <span>Lawyers</span></h1>
         <p>Download ready-to-use Claude AI skills built by and for legal professionals. Upload your own to share with the community.</p>
         <div className="hero-search">
-          <input
-            placeholder="Search skills — e.g. deposition, trademark, contracts..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
-          <button onClick={() => {}}>Search</button>
+          <input placeholder="Search skills — e.g. deposition, trademark, contracts..." value={search} onChange={e=>setSearch(e.target.value)} />
+          <button>Search</button>
         </div>
       </div>
-
       <div className="stats-bar">
         <div className="stat">📦 <strong>{allSkills.length}</strong> skills available</div>
-        <div className="stat">⬇ <strong>{allSkills.reduce((a, s) => a + s.downloads, 0)}</strong> total downloads</div>
-        <div className="stat">👩‍⚖️ <strong>{new Set(allSkills.map(s => s.authorEmail)).size}</strong> contributors</div>
+        <div className="stat">⬇ <strong>{allSkills.reduce((a,s)=>a+s.downloads,0)}</strong> total downloads</div>
+        <div className="stat">👩‍⚖️ <strong>{new Set(allSkills.map(s=>s.author_email)).size}</strong> contributors</div>
       </div>
-
       <div className="main">
         <aside className="sidebar">
           <div className="sidebar-card">
             <div className="sidebar-title">Categories</div>
-            {CATEGORIES.map(cat => (
-              <button key={cat} className={`cat-btn ${category === cat ? "active" : ""}`} onClick={() => setCategory(cat)}>
-                <span>{cat === "All" ? "🌐 All Skills" : `${CATEGORY_EMOJIS[cat] || "📁"} ${cat}`}</span>
-                <span className="cat-count">{categoryCounts[cat] || 0}</span>
+            {CATEGORIES.map(cat=>(
+              <button key={cat} className={`cat-btn ${category===cat?"active":""}`} onClick={()=>setCategory(cat)}>
+                <span>{cat==="All"?"🌐 All Skills":`${CATEGORY_EMOJIS[cat]||"📁"} ${cat}`}</span>
+                <span className="cat-count">{categoryCounts[cat]||0}</span>
               </button>
             ))}
           </div>
           <div className="sidebar-card">
             <div className="sidebar-title">How it works</div>
-            <div className="how-step">1️⃣ Browse or search for a skill you need</div>
-            <div className="how-step">2️⃣ Click to view details and download the .skill file</div>
-            <div className="how-step">3️⃣ Install in Claude Cowork via Settings → Capabilities</div>
-            <div className="how-step">4️⃣ Share your own skills with the community!</div>
+            <div className="how-step">1️⃣ Browse or search for a skill</div>
+            <div className="how-step">2️⃣ Download the .skill file</div>
+            <div className="how-step">3️⃣ Install in Claude via Settings → Capabilities</div>
+            <div className="how-step">4️⃣ Upload your own skills!</div>
           </div>
         </aside>
-
         <div className="content">
           <div className="grid-header">
-            <h2>
-              {category === "All" ? "All Skills" : `${category} Skills`}
-              {search && ` · "${search}"`}
-            </h2>
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-              <span>{filtered.length} result{filtered.length !== 1 ? "s" : ""}</span>
-              <select className="sort-select" value={sort} onChange={e => setSort(e.target.value)}>
+            <h2>{category==="All"?"All Skills":`${category} Skills`}{search&&` · "${search}"`}</h2>
+            <div style={{display:"flex",alignItems:"center",gap:"1rem"}}>
+              <span style={{fontSize:"0.85rem",color:"#6b7280"}}>{filtered.length} result{filtered.length!==1?"s":""}</span>
+              <select className="sort-select" value={sort} onChange={e=>setSort(e.target.value)}>
                 <option value="newest">Newest</option>
                 <option value="popular">Most Downloaded</option>
                 <option value="az">A → Z</option>
               </select>
             </div>
           </div>
-
-          {filtered.length === 0 ? (
-            <div className="empty">
-              <div className="empty-icon">🔎</div>
-              <h3>No skills found</h3>
-              <p>Try a different search term or category, or upload the first skill in this category!</p>
-            </div>
+          {loading ? (
+            <div className="loading"><div className="spinner"></div><br/>Loading skills…</div>
+          ) : filtered.length===0 ? (
+            <div className="empty"><div className="empty-icon">🔎</div><h3>No skills found</h3><p>Try a different search or be the first to upload one!</p></div>
           ) : (
             <div className="skills-grid">
-              {filtered.map(skill => (
-                <SkillCard key={skill.id} skill={skill} onClick={handleCardClick} />
-              ))}
+              {filtered.map(skill=><SkillCard key={skill.id} skill={skill} onClick={s=>{setSelectedSkill(s);setPage("detail");}} />)}
             </div>
           )}
         </div>
@@ -437,266 +287,176 @@ function BrowsePage({ skills, setPage, setSelectedSkill }) {
   );
 }
 
-/* ── TAGS INPUT ── */
 function TagsInput({ tags, setTags }) {
   const [input, setInput] = useState("");
-  const inputRef = useRef(null);
-
-  function addTag(val) {
-    const trimmed = val.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
-    if (trimmed && !tags.includes(trimmed) && tags.length < 8) {
-      setTags([...tags, trimmed]);
-    }
-    setInput("");
-  }
-
+  const ref = useRef(null);
+  function addTag(v) { const t=v.trim().toLowerCase().replace(/[^a-z0-9-]/g,""); if(t&&!tags.includes(t)&&tags.length<8)setTags([...tags,t]); setInput(""); }
   function handleKey(e) {
-    if (["Enter", ",", " "].includes(e.key)) { e.preventDefault(); addTag(input); }
-    if (e.key === "Backspace" && !input && tags.length) setTags(tags.slice(0, -1));
+    if(["Enter",","," "].includes(e.key)){e.preventDefault();addTag(input);}
+    if(e.key==="Backspace"&&!input&&tags.length)setTags(tags.slice(0,-1));
   }
-
   return (
-    <div className="tags-input" onClick={() => inputRef.current?.focus()}>
-      {tags.map(t => (
-        <span key={t} className="tag-chip">
-          {t}
-          <button type="button" onClick={() => setTags(tags.filter(x => x !== t))}>×</button>
-        </span>
-      ))}
-      <input
-        ref={inputRef}
-        className="tag-input-field"
-        value={input}
-        onChange={e => setInput(e.target.value)}
-        onKeyDown={handleKey}
-        onBlur={() => input && addTag(input)}
-        placeholder={tags.length === 0 ? "Add tags (press Enter or comma)…" : ""}
-      />
+    <div className="tags-input" onClick={()=>ref.current?.focus()}>
+      {tags.map(t=><span key={t} className="tag-chip">{t}<button type="button" onClick={()=>setTags(tags.filter(x=>x!==t))}>×</button></span>)}
+      <input ref={ref} className="tag-input-field" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={handleKey} onBlur={()=>input&&addTag(input)} placeholder={tags.length===0?"Add tags (press Enter)…":""} />
     </div>
   );
 }
 
-/* ── UPLOAD PAGE ── */
-function UploadPage({ onUpload, setPage }) {
-  const [form, setForm] = useState({ title: "", description: "", category: "Litigation", author: "", authorEmail: "", price: "free" });
+function UploadPage({ setPage, showToast }) {
+  const [form, setForm] = useState({title:"",description:"",category:"Litigation",author:"",author_email:"",price:"free"});
   const [tags, setTags] = useState([]);
   const [file, setFile] = useState(null);
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const fileRef = useRef(null);
 
-  function set(k, v) { setForm(f => ({ ...f, [k]: v })); }
-
-  function handleFile(f) {
-    if (!f) return;
-    if (!f.name.endsWith(".skill") && !f.name.endsWith(".zip") && !f.name.endsWith(".json")) {
-      alert("Please upload a .skill, .zip, or .json file.");
-      return;
-    }
+  function set(k,v){setForm(f=>({...f,[k]:v}));}
+  function handleFile(f){
+    if(!f)return;
+    if(!f.name.match(/\.(skill|zip|json)$/i)){showToast("Please upload a .skill, .zip, or .json file.","error");return;}
     setFile(f);
-  }
-
-  function handleDrop(e) {
-    e.preventDefault();
-    setDragging(false);
-    const f = e.dataTransfer.files[0];
-    if (f) handleFile(f);
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!form.title || !form.description || !form.author || !form.authorEmail) {
-      alert("Please fill in all required fields.");
-      return;
-    }
-    if (!file) { alert("Please upload a .skill file."); return; }
-
-    setLoading(true);
+    if(!form.title||!form.description||!form.author||!form.author_email){showToast("Please fill in all required fields.","error");return;}
+    if(!file){showToast("Please upload a skill file.","error");return;}
+    setLoading(true); setProgress(20);
     try {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const newSkill = {
-          id: `skill-${Date.now()}`,
-          ...form,
-          tags,
-          uploadedAt: new Date().toISOString(),
-          downloads: 0,
-          fileName: file.name,
-          fileData: ev.target.result,
-          emoji: CATEGORY_EMOJIS[form.category] || "🗂️",
-          bannerColor: randomColor(),
-        };
-        onUpload(newSkill);
-        setLoading(false);
-      };
-      reader.readAsDataURL(file);
-    } catch {
-      setLoading(false);
-      alert("Error reading file.");
-    }
+      const ext = file.name.split(".").pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      setProgress(40);
+      const {error:uploadError} = await supabase.storage.from("skill-files").upload(fileName, file);
+      if(uploadError) throw uploadError;
+      setProgress(70);
+      const {data:{publicUrl}} = supabase.storage.from("skill-files").getPublicUrl(fileName);
+      const {error:dbError} = await supabase.from("skills").insert({
+        ...form, tags, file_name:file.name, file_url:publicUrl,
+        emoji:CATEGORY_EMOJIS[form.category]||"🗂️", banner_color:randomColor(), downloads:0,
+      });
+      if(dbError) throw dbError;
+      setProgress(100);
+      showToast("Skill published! Live for everyone now.","success");
+      setPage("browse");
+    } catch(err) {
+      showToast(`Upload failed: ${err.message}`,"error");
+    } finally { setLoading(false); setProgress(0); }
   }
 
   return (
     <div className="page-container">
       <div className="page-header">
-        <button className="detail-back" onClick={() => setPage("browse")}>← Back to Browse</button>
+        <button className="detail-back" onClick={()=>setPage("browse")}>← Back to Browse</button>
         <h1>Upload a Skill</h1>
-        <p>Share a Claude AI skill with the legal community. All skills are reviewed by the community.</p>
+        <p>Share a Claude AI skill with the legal community. Uploads are live instantly for all visitors.</p>
       </div>
-
       <form className="form-card" onSubmit={handleSubmit}>
         <div className="form-group">
           <label className="form-label">Skill Title <span>*</span></label>
-          <input className="form-input" placeholder="e.g. Appellate Brief Drafter" value={form.title} onChange={e => set("title", e.target.value)} />
+          <input className="form-input" placeholder="e.g. Appellate Brief Drafter" value={form.title} onChange={e=>set("title",e.target.value)} />
         </div>
-
         <div className="form-group">
           <label className="form-label">Description <span>*</span></label>
-          <textarea className="form-input" placeholder="What does this skill do? Be specific about capabilities, inputs it expects, and outputs it produces…" value={form.description} onChange={e => set("description", e.target.value)} rows={4} />
+          <textarea className="form-input" placeholder="What does this skill do? What inputs and outputs?" value={form.description} onChange={e=>set("description",e.target.value)} rows={4} />
         </div>
-
         <div className="form-row">
           <div className="form-group">
             <label className="form-label">Category <span>*</span></label>
-            <select className="form-input form-select" value={form.category} onChange={e => set("category", e.target.value)}>
-              {CATEGORIES.filter(c => c !== "All").map(c => <option key={c}>{c}</option>)}
+            <select className="form-input form-select" value={form.category} onChange={e=>set("category",e.target.value)}>
+              {CATEGORIES.filter(c=>c!=="All").map(c=><option key={c}>{c}</option>)}
             </select>
           </div>
           <div className="form-group">
             <label className="form-label">Price</label>
-            <select className="form-input form-select" value={form.price} onChange={e => set("price", e.target.value)}>
+            <select className="form-input form-select" value={form.price} onChange={e=>set("price",e.target.value)}>
               <option value="free">Free</option>
-              <option value="9.99">$9.99</option>
-              <option value="19.99">$19.99</option>
-              <option value="49.99">$49.99</option>
             </select>
           </div>
         </div>
-
         <div className="form-group">
           <label className="form-label">Tags</label>
           <TagsInput tags={tags} setTags={setTags} />
-          <div style={{ fontSize: "0.78rem", color: "#9ca3af", marginTop: "5px" }}>Helps others find your skill. Max 8 tags.</div>
         </div>
-
         <div className="form-row">
           <div className="form-group">
             <label className="form-label">Your Name <span>*</span></label>
-            <input className="form-input" placeholder="Jane Smith" value={form.author} onChange={e => set("author", e.target.value)} />
+            <input className="form-input" placeholder="Jane Smith" value={form.author} onChange={e=>set("author",e.target.value)} />
           </div>
           <div className="form-group">
             <label className="form-label">Email <span>*</span></label>
-            <input className="form-input" type="email" placeholder="jane@lawfirm.com" value={form.authorEmail} onChange={e => set("authorEmail", e.target.value)} />
+            <input className="form-input" type="email" placeholder="jane@lawfirm.com" value={form.author_email} onChange={e=>set("author_email",e.target.value)} />
           </div>
         </div>
-
         <div className="form-group">
           <label className="form-label">Skill File <span>*</span></label>
-          <input ref={fileRef} type="file" accept=".skill,.zip,.json" style={{ display: "none" }} onChange={e => handleFile(e.target.files[0])} />
-          <div
-            className={`file-drop ${dragging ? "dragging" : ""} ${file ? "file-selected" : ""}`}
-            onClick={() => fileRef.current?.click()}
-            onDragOver={e => { e.preventDefault(); setDragging(true); }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={handleDrop}
-          >
+          <input ref={fileRef} type="file" accept=".skill,.zip,.json" style={{display:"none"}} onChange={e=>handleFile(e.target.files[0])} />
+          <div className={`file-drop ${dragging?"dragging":""} ${file?"file-selected":""}`}
+            onClick={()=>fileRef.current?.click()}
+            onDragOver={e=>{e.preventDefault();setDragging(true);}}
+            onDragLeave={()=>setDragging(false)}
+            onDrop={e=>{e.preventDefault();setDragging(false);handleFile(e.dataTransfer.files[0]);}}>
             {file ? (
-              <div className="file-selected-name">✅ {file.name} <span style={{ color: "#9ca3af", fontWeight: 400 }}>({(file.size / 1024).toFixed(1)} KB)</span></div>
+              <div className="file-selected-name">✅ {file.name} <span style={{color:"#9ca3af",fontWeight:400}}>({(file.size/1024).toFixed(1)} KB)</span></div>
             ) : (
-              <>
-                <div className="file-drop-icon">📦</div>
-                <p><strong>Click to choose</strong> or drag & drop</p>
-                <p style={{ marginTop: "4px" }}>Accepts .skill, .zip, .json files</p>
-              </>
+              <><div className="file-drop-icon">📦</div><p><strong>Click to choose</strong> or drag & drop</p><p style={{marginTop:"4px"}}>Accepts .skill, .zip, .json</p></>
             )}
           </div>
         </div>
-
+        {loading && <div className="progress-bar"><div className="progress-fill" style={{width:`${progress}%`}} /></div>}
         <button className="submit-btn" type="submit" disabled={loading}>
-          {loading ? "Uploading…" : "🚀 Publish Skill"}
+          {loading ? `Uploading… ${progress}%` : "🚀 Publish Skill"}
         </button>
       </form>
     </div>
   );
 }
 
-/* ── DETAIL PAGE ── */
-function DetailPage({ skill, setPage, onDownload }) {
-  function handleDownload() {
-    if (skill.fileData) {
-      const a = document.createElement("a");
-      a.href = skill.fileData;
-      a.download = skill.fileName;
-      a.click();
+function DetailPage({ skill, setPage, showToast }) {
+  async function handleDownload() {
+    if(skill.file_url) {
+      window.open(skill.file_url,"_blank");
     } else {
-      // For sample skills without real file data, create a placeholder
-      const placeholder = JSON.stringify({ name: skill.title, description: skill.description, category: skill.category, tags: skill.tags, version: "1.0.0" }, null, 2);
-      const blob = new Blob([placeholder], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({name:skill.title,description:skill.description,category:skill.category,tags:skill.tags},null,2)],{type:"application/json"});
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = skill.fileName;
-      a.click();
+      const a = document.createElement("a"); a.href=url; a.download=skill.file_name; a.click();
       URL.revokeObjectURL(url);
     }
-    onDownload(skill.id);
+    if(!skill.is_sample) await supabase.from("skills").update({downloads:skill.downloads+1}).eq("id",skill.id);
+    showToast("Downloading skill…","success");
   }
 
   return (
     <div className="detail-container">
-      <button className="detail-back" onClick={() => setPage("browse")}>← Back to Browse</button>
+      <button className="detail-back" onClick={()=>setPage("browse")}>← Back to Browse</button>
       <div className="detail-layout">
         <div className="detail-main">
-          <div className="detail-banner" style={{ background: skill.bannerColor || "#ede9fe" }}>
-            {skill.emoji || CATEGORY_EMOJIS[skill.category] || "🗂️"}
-          </div>
+          <div className="detail-banner" style={{background:skill.banner_color||"#ede9fe"}}>{skill.emoji||"🗂️"}</div>
           <div className="detail-category">{skill.category}</div>
           <h1 className="detail-title">{skill.title}</h1>
-          <p className="detail-author">by <strong>{skill.author}</strong> · {formatDate(skill.uploadedAt)}</p>
+          <p className="detail-author">by <strong>{skill.author}</strong> · {formatDate(skill.created_at)}</p>
           <p className="detail-desc">{skill.description}</p>
-          {skill.tags && skill.tags.length > 0 && (
-            <div className="detail-tags">
-              {skill.tags.map(t => <span key={t} className="detail-tag">#{t}</span>)}
-            </div>
-          )}
+          {skill.tags?.length>0 && <div className="detail-tags">{skill.tags.map(t=><span key={t} className="detail-tag">#{t}</span>)}</div>}
         </div>
-
         <div>
           <div className="detail-sidebar-card">
-            <div className={`price-display ${skill.price === "free" ? "free" : ""}`}>
-              {skill.price === "free" ? "Free" : `$${skill.price}`}
-            </div>
-            <div style={{ fontSize: "0.8rem", color: "#9ca3af", marginBottom: "1rem" }}>
-              {skill.price === "free" ? "No cost, always" : "One-time purchase"}
-            </div>
-            <button className="dl-btn" onClick={handleDownload}>
-              ⬇ Download .skill File
-            </button>
+            <div className="price-display">Free</div>
+            <div style={{fontSize:"0.8rem",color:"#9ca3af",marginBottom:"1rem"}}>Always free</div>
+            <button className="dl-btn" onClick={handleDownload}>⬇ Download .skill File</button>
             <div className="detail-stats">
-              <div className="detail-stat">
-                <span>Downloads</span><span>{skill.downloads.toLocaleString()}</span>
-              </div>
-              <div className="detail-stat">
-                <span>Category</span><span>{skill.category}</span>
-              </div>
-              <div className="detail-stat">
-                <span>File</span><span>{skill.fileName}</span>
-              </div>
-              <div className="detail-stat">
-                <span>Published</span><span>{formatDate(skill.uploadedAt)}</span>
-              </div>
+              <div className="detail-stat"><span>Downloads</span><span>{skill.downloads.toLocaleString()}</span></div>
+              <div className="detail-stat"><span>Category</span><span>{skill.category}</span></div>
+              <div className="detail-stat"><span>File</span><span>{skill.file_name}</span></div>
+              <div className="detail-stat"><span>Published</span><span>{formatDate(skill.created_at)}</span></div>
             </div>
           </div>
-
-          <div style={{ background: "white", borderRadius: "12px", padding: "1.25rem", border: "1px solid #e5e7eb", marginTop: "1rem" }}>
-            <div className="sidebar-title">How to install</div>
-            <div style={{ fontSize: "0.82rem", color: "#374151", lineHeight: 1.6 }}>
-              <div className="how-step">1️⃣ Download the .skill file</div>
-              <div className="how-step">2️⃣ Open Claude desktop app</div>
-              <div className="how-step">3️⃣ Go to Settings → Capabilities → Plugins</div>
-              <div className="how-step">4️⃣ Click "Add Plugin" and select the .skill file</div>
-              <div className="how-step">5️⃣ The skill appears in Cowork instantly!</div>
-            </div>
+          <div style={{background:"white",borderRadius:"12px",padding:"1.25rem",border:"1px solid #e5e7eb",marginTop:"1rem"}}>
+            <div className="sidebar-title" style={{fontSize:"0.75rem",fontWeight:700,color:"#9ca3af",letterSpacing:"1px",textTransform:"uppercase",marginBottom:"0.75rem"}}>How to install</div>
+            <div className="how-step">1️⃣ Download the .skill file</div>
+            <div className="how-step">2️⃣ Open Claude desktop app</div>
+            <div className="how-step">3️⃣ Settings → Capabilities → Plugins</div>
+            <div className="how-step">4️⃣ Click "Add Plugin" and select the file</div>
           </div>
         </div>
       </div>
@@ -704,34 +464,18 @@ function DetailPage({ skill, setPage, onDownload }) {
   );
 }
 
-/* ── APP ── */
 function App() {
   const [page, setPage] = useState("browse");
-  const [skills, setSkills] = useState(loadSkills);
   const [selectedSkill, setSelectedSkill] = useState(null);
   const [toast, setToast] = useState(null);
-
-  useEffect(() => { saveSkills(skills); }, [skills]);
-
-  function handleUpload(skill) {
-    setSkills(prev => [skill, ...prev]);
-    setToast("Skill published successfully!");
-    setPage("browse");
-  }
-
-  function handleDownload(id) {
-    // Increment download count for user-uploaded skills
-    setSkills(prev => prev.map(s => s.id === id ? { ...s, downloads: s.downloads + 1 } : s));
-    setToast("Downloading skill…");
-  }
-
+  function showToast(message,type="success"){setToast({message,type});}
   return (
     <>
-      <Nav page={page} setPage={setPage} />
-      {page === "browse" && <BrowsePage skills={skills} setPage={setPage} setSelectedSkill={setSelectedSkill} />}
-      {page === "upload" && <UploadPage onUpload={handleUpload} setPage={setPage} />}
-      {page === "detail" && selectedSkill && <DetailPage skill={selectedSkill} setPage={setPage} onDownload={handleDownload} />}
-      {toast && <Toast message={toast} onDone={() => setToast(null)} />}
+      <Nav setPage={setPage} />
+      {page==="browse" && <BrowsePage setPage={setPage} setSelectedSkill={setSelectedSkill} />}
+      {page==="upload" && <UploadPage setPage={setPage} showToast={showToast} />}
+      {page==="detail" && selectedSkill && <DetailPage skill={selectedSkill} setPage={setPage} showToast={showToast} />}
+      {toast && <Toast message={toast.message} type={toast.type} onDone={()=>setToast(null)} />}
     </>
   );
 }
